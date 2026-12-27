@@ -1,4 +1,4 @@
-{{- if eq .Kind "taxonomyTerm" }}
+{{- if eq .Kind "taxonomy" }}
   {{- range $key, $value := .Data.Terms.ByCount }}
     {{- $.Scratch.Add "most_used" (slice $value.Name) }}
   {{- end }}
@@ -12,7 +12,7 @@
 
   {{- $title := printf "Overview of all pages with %s, ordered by %s" .Data.Plural .Data.Singular }}
   {{- $.Scratch.Set "Title" $title }}
-{{- else if eq .Kind "taxonomy" }}
+{{- else if eq .Kind "term" }}
   {{- $description := printf "Overview of all pages with the %s #%s, such as: %s" .Data.Singular $.Title ( index .Pages 0).Title | truncate 160 }}
   {{- $.Scratch.Set "Description" $description }}
 
@@ -33,7 +33,7 @@
 {{- with ($.Scratch.Get "Description") }}
   <meta name="description" content="{{ . }}">
 {{- end }}
-{{- with .Site.Author.name }}
+{{- with .Site.Params.author.name }}
   <meta name="author" content="{{ . }}"/>
 {{- end }}
 {{- partial "seo/main.html" . }}
@@ -63,6 +63,6 @@
 <link rel="stylesheet" href="{{ $styles_bundle.RelPermalink }}" integrity="{{ $styles_bundle.Data.Integrity }}">
 
 {{- partial "head_custom.html" . }}
-{{- if not .Site.IsServer -}}
-  {{ template "_internal/google_analytics.html" . }}
+{{- if not hugo.IsServer -}}
+  {{ partial "google_analytics.html" . }}
 {{- end -}}

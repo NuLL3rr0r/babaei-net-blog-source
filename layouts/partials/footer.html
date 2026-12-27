@@ -6,10 +6,10 @@
     <div class="row">
       <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
         <ul class="list-inline text-center footer-links">
-          {{ range .Site.Data.beautifulhugo.social.social_icons }}
-            {{- if isset $.Site.Author .id }}
+          {{ range (index hugo.Data .Lang | default hugo.Data).beautifulhugo.social.social_icons }}
+            {{- if isset $.Site.Params.author .id }}
               <li>
-                <a href="{{ printf .url (index $.Site.Author .id) }}" title="{{ .title }}">
+                <a href="{{ printf .url (index $.Site.Params.author .id) }}" title="{{ .title }}">
                   <span class="fa-stack fa-lg">
                     <i class="fas fa-circle fa-stack-2x"></i>
                     <i class="{{ .icon }} fa-stack-1x fa-inverse"></i>
@@ -49,9 +49,9 @@
         <div class="copyright">
             <p  class="credits copyright text-muted">
 {{ if eq .Lang "en" }}
-                Copyright &copy; 2006 - {{ now.Year }} <a href="{{ .Site.Author.website }}">{{ .Site.Author.name }}</a>. All Rights Reserved.
+                Copyright &copy; 2006 - {{ now.Year }} <a href="{{ .Site.Params.author.website }}">{{ .Site.Params.author.name }}</a>. All Rights Reserved.
 {{ else }}
-                &copy; ۲۰۰۶ - ۲۰۲۰ تمامی حقوق برای <a href="{{ .Site.Author.website }}">{{ .Site.Author.name }}</a> محفوظ است.
+                &copy; ۲۰۰۶ - ۲۰۲۰ تمامی حقوق برای <a href="{{ .Site.Params.author.website }}">{{ .Site.Params.author.name }}</a> محفوظ است.
 {{ end }}
                 <br /><br />
                 <span class="license">
@@ -128,12 +128,12 @@
 <!-- End Piwik Code -->
 {{ end }}
 
-{{ if and .Site.Params.delayDisqus .Site.DisqusShortname }}
+{{ if and .Site.Params.delayDisqus .Site.Config.Services.Disqus.Shortname }}
 <!-- Delayed Disqus -->
 <script type="text/javascript">
 $(function(){
   $('#show-comments').on('click', function(){
-    var disqus_shortname = '{{ .Site.DisqusShortname }}';
+    var disqus_shortname = '{{ .Site.Config.Services.Disqus.Shortname }}';
 
     (function() {
       var disqus = document.createElement('script');
@@ -148,7 +148,7 @@ $(function(){
   });
 
 </script>
-<script id="dsq-count-scr" src="//{{ .Site.DisqusShortname }}.disqus.com/count.js" async></script>
+<script id="dsq-count-scr" src="//{{ .Site.Config.Services.Disqus.Shortname }}.disqus.com/count.js" async></script>
 <!-- End Delayed Disqus -->
 {{ end }}
 
