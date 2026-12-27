@@ -1,0 +1,25 @@
+{{ $gallery := .HasShortcode "figure" }}
+{{ $math := or .Params.math (.Store.Get "math") }}
+{{ if or .IsHome (in (slice "section" "term") .Kind) }}
+  {{ range (partial "pager.html" .).Pages }}
+    {{ $gallery = or $gallery (.HasShortcode "figure") }}
+    {{ $math = or $math .Params.math (.Store.Get "math") }}
+  {{ end }}
+{{ end }}
+{{ if $gallery }}
+{{ with resources.Get "css/photoswipe.min.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ with resources.Get "js/photoswipe.min.js" | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+<div class="pswp" tabindex="-1" role="dialog" aria-modal="true" aria-label="{{ T "gallery" }}" aria-hidden="true">
+<div class="pswp__bg"></div><div class="pswp__scroll-wrap">
+<div class="pswp__container">{{ range seq 3 }}<div class="pswp__item"></div>{{ end }}</div>
+<div class="viewer"><button data-action="prev" aria-label="{{ T "prev" }}">←</button><button data-action="next" aria-label="{{ T "next" }}">→</button><button data-action="close">{{ T "close" }}</button></div>
+</div></div>
+{{ end }}
+{{ if $math }}
+{{/* The local distribution includes only WOFF2 fonts. */}}
+{{ $css := (resources.Get "css/katex.min.css").Content | replaceRE `,url\(fonts/[^)]*\.(woff|ttf)\) format\([^)]*\)` "" }}
+{{ with resources.FromString "css/math.css" $css | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ range slice "katex.min" "auto-render.min" }}
+{{ with resources.Get (printf "js/%s.js" .) | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+{{ end }}
+{{ end }}

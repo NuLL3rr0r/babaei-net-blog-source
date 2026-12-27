@@ -1,0 +1,10 @@
+{{- $src := .Get "src" -}}
+{{- $image := .Page.Resources.GetMatch (path.Base $src) -}}
+{{- $full := .Get "link" | default $src -}}
+{{- $original := .Page.Resources.GetMatch (path.Base $full) -}}
+<figure>
+<a href="{{ $full }}" {{ with $original }}{{ if ne .MediaType.SubType "svg" }}data-width="{{ .Width }}" data-height="{{ .Height }}"{{ end }}{{ end }}>
+<img loading="lazy" src="{{ $src }}" alt="{{ .Get "alt" | default (.Get "caption") }}" {{ with $image }}{{ if ne .MediaType.SubType "svg" }}width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}>
+</a>
+{{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

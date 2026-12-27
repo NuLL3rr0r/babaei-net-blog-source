@@ -8,3 +8,5 @@ This is the source code for my blog based on [Hugo](https://github.com/gohugoio/
 **Note**: I won't be maintaining my Farsi blog anymore. Checkout the _hugo-en-fa_ branch in order to access the last revision of the fa blog.
 
 For my blog in English please visit [babaei.net](https://www.babaei.net/).
+
+Build with `hugo` or preview with `hugo server --renderToMemory`. See the [Matrix Terminal theme guide](themes/matrix-terminal/README.md) for configuration and search details.

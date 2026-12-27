@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ if eq .File.ContentBaseName "search" }}
+<form id="search" role="search" hidden>
+<label for="query">{{ T "local" }}</label>
+<small id="searchTips">{{ T "searchTips" }}</small>
+<div><input required type="search" autocomplete="off" spellcheck="false" aria-describedby="searchTips" id="query" maxlength="160"><button>{{ T "search" }}</button></div>
+<p role="status"></p><ol></ol>
+</form>
+<noscript>{{ T "searchScripts" }}</noscript>
+{{ else }}
+<article>
+{{ partial "feature.html" . }}
+{{ if and .Params.toc (strings.Contains .TableOfContents "<li>") }}
+<details class="toc" open><summary>{{ T "tableOfContents" }}</summary>{{ .TableOfContents }}</details>
+{{ end }}
+{{ .Content }}
+{{ partial "tags.html" . }}
+</article>
+{{ if .Param "socialShare" }}{{ partial "share.html" . }}{{ end }}
+{{ if eq .Section "post" }}
+{{ if site.Params.showRelatedPosts }}
+{{ with first (site.Params.related_content_limit | default 4) (site.RegularPages.Related .) }}
+<aside><h2>{{ T "seeAlso" }}</h2><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></aside>
+{{ end }}{{ end }}
+<nav class="pager">
+{{ with .PrevInSection }}<a href="{{ .RelPermalink }}" title="{{ .Title }}">← {{ T "previousPost" }}</a>{{ end }}
+{{ with .NextInSection }}<a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ T "nextPost" }} →</a>{{ end }}
+</nav>
+{{ if and (.Param "comments") site.Config.Services.Disqus.Shortname }}{{ partial "disqus.html" . }}{{ end }}
+{{ end }}
+{{ end }}
+{{ end }}

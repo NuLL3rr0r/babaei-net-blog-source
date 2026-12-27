@@ -1,0 +1,14 @@
+<footer class="end">
+<div class="links">
+{{ with index hugo.Data .Lang }}{{ range .social.social_icons }}
+{{ $link := . }}{{ with index site.Params.author .id }}<a href="{{ printf $link.url . }}">{{ $link.title }}</a>{{ end }}
+{{ end }}{{ end }}
+<a href="{{ T "subscribeEmailUrl" }}">{{ T "subscribeEmail" }}</a>
+<a href="{{ (site.Home.OutputFormats.Get "RSS").RelPermalink }}">RSS</a>
+<a href="{{ T "contactMeUrl" }}">{{ T "contactMe" }}</a>
+</div>
+<p>© 2006–{{ now.Year }} <a href="{{ site.Params.author.website | default site.Home.RelPermalink }}">{{ site.Params.author.name }}</a>. {{ T "rights" }}</p>
+<p>{{ T "license" . | safeHTML }}</p>
+{{ T "poweredBy" (dict "Version" hugo.Version) | safeHTML }} · Matrix Terminal
+{{ with getenv "GIT_COMMIT_SHA" }} · {{ T "revision" }} <a href="{{ site.Params.commit }}{{ . }}">{{ getenv "GIT_COMMIT_SHA_SHORT" | default . }}</a>{{ end }}
+</footer>

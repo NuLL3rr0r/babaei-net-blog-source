@@ -1,0 +1,28 @@
+{{- $files := slice -}}
+{{- $symbols := dict -}}
+{{- range site.RegularPages -}}
+  {{- if and (not .Draft) (not .Params.private) -}}
+    {{- $path := .File.ContentBaseName -}}
+    {{- $summary := .Summary | plainify | htmlUnescape | replaceRE "\\s+" " " -}}
+    {{- $entry := dict "title" .Title "url" .RelPermalink "summary" ($summary | truncate 450) -}}
+    {{- if eq .Section "post" -}}
+      {{- $slug := path.Base .RelPermalink -}}
+      {{- $path = print "blog/" $slug -}}
+      {{- $tags := .Params.tags | default slice -}}
+      {{- $text := .Plain | htmlUnescape | replaceRE "\\s+" " " -}}
+      {{- /* Only literal searches need the original text. Publish immutable per-post chunks. */ -}}
+      {{- $body := resources.FromString (printf "literal/%s/%s.json" site.Language.Lang .File.UniqueID) (jsonify (dict "text" $text "summary" $summary)) | fingerprint -}}
+      {{- $entry = merge $entry (dict "slug" $slug "date" (.Date.Format "2006-01-02") "tags" $tags "body" $body.RelPermalink) -}}
+      {{- /* Hugo stems C++ to c. Keep punctuation-heavy tokens separately to avoid
+             retrieving every article containing a word beginning with c. */ -}}
+      {{- $tokens := findRE `[\pL\pN_]+\+\+[\pL\pN_]*|[\pL\pN_]+(?:::[\pL\pN_]+)+|--?[\pL\pN_-]+=[\pL\pN_-]+` (lower $text) | uniq -}}
+      {{- $symbols = merge $symbols (dict $path $tokens) -}}
+    {{- end -}}
+    {{- $files = $files | append (merge $entry (dict "path" $path)) -}}
+  {{- end -}}
+{{- end -}}
+{{- range site.Taxonomies.tags -}}
+  {{- $files = $files | append (dict "path" (print "tags/" (path.Base .Page.RelPermalink)) "title" .Page.Title "url" .Page.RelPermalink) -}}
+{{- end -}}
+{{- $lookup := resources.FromString (printf "literal/%s/symbols.json" site.Language.Lang) (jsonify $symbols) | fingerprint -}}
+{{- dict "files" $files "symbols" $lookup.RelPermalink "home" site.Home.RelPermalink "intro" site.Home.Plain "tags" ("tags/" | relLangURL) | jsonify -}}

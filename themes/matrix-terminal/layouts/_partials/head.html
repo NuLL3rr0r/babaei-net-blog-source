@@ -1,0 +1,51 @@
+{{ $title := site.Title }}
+{{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+{{ $desc := .Description | default site.Params.subtitle }}
+{{ if .IsPage }}{{ $desc = .Description | default (.Summary | plainify | htmlUnescape | truncate 200) }}{{ end }}
+{{ $url := .Permalink }}
+{{ if or .IsHome (in (slice "section" "term") .Kind) }}
+  {{ $pager := partial "pager.html" . }}
+  {{ if $pager.HasPrev }}{{ $url = $pager.URL | absURL }}{{ end }}
+{{ end }}
+{{ $img := .Params.share_img | default .Params.image | default site.Params.share_img | default site.Params.logo | absURL }}
+{{ $author := .Params.author | default site.Params.author.name }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ $author }}">
+<meta name="yandex-verification" content="fa87869bf4989269">
+<link rel="canonical" href="{{ $url }}">
+<link rel="icon" href="{{ site.Params.favicon }}">
+{{ with .OutputFormats.Get "RSS" | default (site.Home.OutputFormats.Get "RSS") }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ end }}
+{{ if .IsTranslated }}{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+{{ end }}{{ end }}
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta name="twitter:card" content="summary_large_image">
+{{ with site.Params.author.twitter }}
+<meta name="twitter:site" content="@{{ . }}">
+<meta name="twitter:creator" content="@{{ . }}">
+{{ end }}
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $img }}">
+{{ if .IsPage }}
+{{ $home := dict "@type" "ListItem" "position" 1 "name" site.Title "item" site.Home.Permalink }}
+{{ $current := dict "@type" "ListItem" "position" 2 "name" .Title "item" $url }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" (slice $home $current) | jsonify | safeJS }}</script>
+{{ end }}
+{{ $publisher := dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink "logo" (site.Params.logo | absURL) }}
+{{ $schema := dict "@context" "https://schema.org" "@type" "WebSite" "url" $url "name" $title "description" $desc "inLanguage" .Lang "publisher" $publisher }}
+{{ if and .IsPage (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}
+{{ $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "image" $img "author" (dict "@type" "Person" "name" $author) "wordCount" .WordCount "keywords" .Params.tags "datePublished" .Date "dateModified" .Lastmod "mainEntityOfPage" $url) }}
+{{ end }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

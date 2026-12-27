@@ -1,0 +1,36 @@
+<nav class="bar" aria-label="{{ T "navigation" }}">
+<a class="brand" dir="ltr" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">&gt;_</span> babaei.net</a>
+{{ range site.Menus.main }}
+{{ if .HasChildren }}
+<details><summary>{{ .Name }}</summary><div class="menu">
+{{ range .Children }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+</div></details>
+{{ else }}<a href="{{ .URL | default site.Home.RelPermalink }}">{{ .Name }}</a>{{ end }}
+{{ end }}
+{{ if gt (len hugo.Sites) 1 }}
+<details><summary>{{ T "languageSwitcherLabel" }}</summary><div class="menu">
+{{ range hugo.Sites }}
+{{ $target := .Home }}{{ with where $.AllTranslations "Lang" .Language.Lang }}{{ $target = index . 0 }}{{ end }}
+<a href="{{ $target.RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+{{ end }}</div></details>
+{{ end }}
+<button id="launch" hidden><bdi dir="ltr" aria-hidden="true">&gt;_</bdi> {{ T "terminal" }}</button>
+<details hidden id="settings"><summary>{{ T "display" }}</summary><div class="menu">
+<label>{{ T "mode" }} <select id="theme">{{ range slice "classic" "matrix" "crt" }}<option value="{{ . }}">{{ T . }}</option>{{ end }}</select></label>
+<label>{{ T "quality" }} <select id="quality">{{ range slice "auto" "ultra" "high" "low" "off" }}<option value="{{ . }}">{{ T . }}</option>{{ end }}</select></label>
+<label><input type="checkbox" id="motion"> {{ T "motion" }}</label>
+<label><input type="checkbox" id="phosphor"> {{ T "phosphor" }}</label>
+</div></details>
+</nav>
+<dialog id="shell" aria-labelledby="simulation">
+<header><strong id="simulation">{{ T "simulation" }}</strong><form method="dialog"><button>{{ T "close" }}</button></form></header>
+<div id="log" dir="ltr" role="log" tabindex="0"></div>
+<form id="prompt" dir="ltr"><label for="command">visitor@babaei:~$</label>
+<input id="command" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus maxlength="512">
+<button aria-label="{{ T "run" }}">↵</button></form>
+</dialog>
+{{ $labels := dict }}
+{{ range slice "copy" "copied" "failed" "empty" "missing" "unknown" "loading" "usage" "simulation" "visitor" "invalid" "manual" }}
+{{ $labels = merge $labels (dict . (T .)) }}
+{{ end }}
+<script type="application/json" id="labels">{{ $labels | jsonify | safeJS }}</script>

@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ if not .IsHome }}{{ .Content }}{{ end }}
+{{ $p := partial "pager.html" . }}
+{{ range $p.Pages }}
+<article class="preview">
+{{ partial "meta.html" . }}
+<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+{{ partial "feature.html" . }}
+{{ .Summary }}
+<a class="more" href="{{ .RelPermalink }}" aria-label="{{ T "readMore" }} {{ .Title }}">{{ T "readMore" }} →</a>
+{{ partial "tags.html" . }}
+</article>
+{{ end }}
+<nav class="pager">
+{{ with $p.Prev }}<a href="{{ .URL }}">← {{ T "newerPosts" }}</a>{{ end }}
+<span>{{ $p.PageNumber }} / {{ $p.TotalPages }}</span>
+{{ with $p.Next }}<a href="{{ .URL }}">{{ T "olderPosts" }} →</a>{{ end }}
+</nav>
+{{ end }}

@@ -1,15 +1,12 @@
+baseURL = "https://www.babaei.net/"
 DefaultContentLanguage = "en"
 disableLanguages = ""
 enableEmoji = true
-theme = "beautifulhugo"
-
-
-ignoreErrors = ["error-remote-getjson"]
+theme = "matrix-terminal"
 
 [languages]
 
     [languages.en]
-        baseURL = "https://www.babaei.net/"
         contentDir = "content/en"
         locale = "en-us"
         label = "English"
@@ -104,8 +101,6 @@ ignoreErrors = ["error-remote-getjson"]
     share_img = ""
     showRelatedPosts = true
     socialShare = true
-    useChroma = true
-    useHLJS = false
 
 [permalinks]
     post = "/blog/:slug/"
@@ -164,3 +159,27 @@ ignoreErrors = ["error-remote-getjson"]
         disableInlineCSS = true
     [services.x]
         disableInlineCSS = true
+
+[outputs]
+    home = ["HTML", "RSS", "JSON"]
+
+[markup.highlight]
+    noClasses = false
+
+[markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)']]
+
+[search]
+    enable = true
+    chunkSize = 32768
+    positions = true
+
+    [search.fields]
+        title = 5
+        "params.tags" = 4
+        headings = 3
+        summary = 2
+        content = 1

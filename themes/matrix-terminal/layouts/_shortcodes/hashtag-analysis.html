@@ -1,0 +1,9 @@
+<figure class="hashtag-analysis-box">
+<table>
+{{ range slice "tweet-count" "hashtag-usage-count" "participant-accounts" "involved-accounts" "directly-related-hashtags" "all-related-hashtags" }}
+  {{ $label := T . }}
+  {{ with $.Get . }}<tr><th scope="row">{{ $label }}</th><td>{{ . }}</td></tr>{{ end }}
+{{ end }}
+</table>
+<figcaption>{{ T "hashtagStats" }} {{ .Get "hashtag" }}</figcaption>
+</figure>

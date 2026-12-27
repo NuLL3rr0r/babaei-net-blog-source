@@ -1,0 +1,7 @@
+<div class="meta">
+<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format (site.Params.dateFormat | default (T "dateFormat")) .Date }}</time>
+{{ if ne .Date .Lastmod }}{{ T "lastModified" (time.Format ":date_medium" .Lastmod) }}{{ end }}
+{{ if site.Params.readingTime }} · {{ .ReadingTime }} {{ T "readTime" }}{{ end }}
+{{ if site.Params.wordCount }} · {{ .WordCount }} {{ T "words" }}{{ end }}
+{{ if not site.Params.hideAuthor }} · {{ .Params.author | default site.Params.author.name }}{{ end }}
+</div>

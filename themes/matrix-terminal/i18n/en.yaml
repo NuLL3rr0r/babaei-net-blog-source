@@ -1,0 +1,47 @@
+navigation: "Main navigation"
+skip: "Skip to content"
+terminal: "Terminal"
+display: "Display"
+mode: "Theme"
+classic: "Classic"
+matrix: "Matrix"
+crt: "Retro CRT"
+quality: "Graphics"
+auto: "Auto"
+ultra: "Ultra"
+high: "High"
+low: "Low"
+off: "Off"
+motion: "Animation"
+phosphor: "CRT effects"
+simulation: "Simulated terminal · help"
+close: "Close"
+run: "Run command"
+copy: "Copy"
+copied: "Copied"
+failed: "Unable to complete this action. Please try again."
+empty: "No matches"
+missing: "Path unavailable"
+unknown: "Unknown command"
+loading: "Loading…"
+visitor: "visitor · author"
+invalid: "Check quotes and arguments"
+usage: "Usage"
+rights: "All rights reserved."
+viewPost: "View this post by"
+share: "Share"
+local: "Search articles on this device"
+search: "Search"
+gallery: "Image viewer"
+prev: "Previous image"
+next: "Next image"
+manual: "help=List commands;ls=List entries;cd=Change directory;pwd=Show directory;cat=Read excerpt;open=Visit page;find=Match paths or titles;grep=Match text;search=Rank articles;whoami=Show identity;uname=Show simulation name;date=Local time;echo=Print text;history=List commands entered;clear=Erase output;man=Command help;tree=Show hierarchy;exit=Close;theme=Select theme;quality=Select graphics"
+tweet-count: Tweets
+hashtag-usage-count: Hashtag uses
+participant-accounts: Participants
+involved-accounts: Accounts involved
+directly-related-hashtags: Directly related hashtags
+all-related-hashtags: All related hashtags
+hashtagStats: Hashtag network statistics
+searchScripts: "Enable JavaScript for local search, or browse the archives and tags."
+searchTips: 'Use quotes for a literal phrase. Technical terms such as C++ and std::expected keep their punctuation.'

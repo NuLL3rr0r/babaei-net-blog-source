@@ -1,0 +1,2 @@
+{{- .Page.Store.Set "math" true -}}
+{{- if eq .Type "block" -}}\[{{ .Inner }}\]{{- else -}}\({{ .Inner }}\){{- end -}}

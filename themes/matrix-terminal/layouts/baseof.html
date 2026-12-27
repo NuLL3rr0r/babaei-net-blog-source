@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ .Lang }}" dir="{{ site.Language.Direction | default "ltr" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ partial "head.html" . }}
+<script>{{ (resources.Get "js/preferences.js" | minify).Content | safeJS }}</script>
+{{ with resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+{{ $scripts := slice }}
+{{ range slice "ui" "search" "terminal" "rain" }}
+  {{ $scripts = $scripts | append (resources.Get (printf "js/%s.js" .)) }}
+{{ end }}
+{{ with $scripts | resources.Concat "js/site.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{ end }}
+</head>
+<body data-search="{{ site.SearchClient.RelPermalink }}" data-index="{{ (site.Home.OutputFormats.Get "JSON").RelPermalink }}" data-author="{{ site.Params.author.name }}">
+<a class="skip" href="#main">{{ T "skip" }}</a>
+{{ partial "nav.html" . }}
+<main id="main">
+{{ if .IsHome }}
+<header class="hero">
+  <div id="field" aria-hidden="true"></div>
+  <div class="identity">
+    <img width="112" height="112" src="{{ site.Params.logo }}" alt="{{ site.Params.author.name }}">
+    <div><h1>{{ site.Params.homeTitle | default site.Title }}<span class="cursor" aria-hidden="true"></span></h1>
+    <p>{{ site.Params.subtitle }}</p></div>
+  </div>
+  <div class="bio">{{ .Content }}</div>
+</header>
+{{ else }}
+<header class="pagehead">
+  <a href="{{ site.Home.RelPermalink }}"><bdi dir="ltr">~/</bdi> {{ site.Title }}</a>
+  <h1>{{ if eq .Kind "404" }}404{{ else }}{{ .Title }}{{ end }}</h1>
+  {{ if and .IsPage (eq .Section "post") }}{{ partial "meta.html" . }}{{ end }}
+</header>
+{{ end }}
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ partial "media.html" . }}
+</body></html>
