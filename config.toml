@@ -5,6 +5,9 @@ Paginate = 8
 PaginatePath = "/blog/page"
 theme = "beautifulhugo"
 
+
+ignoreErrors = ["error-remote-getjson"]
+
 [languages]
 
     [languages.en]
