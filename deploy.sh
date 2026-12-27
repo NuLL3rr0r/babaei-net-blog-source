@@ -4,7 +4,7 @@ source ~/.config/babaei.net
 
 BASE_DIRECTORY=$(dirname $(realpath "$0"))
 
-killall -9 hugo
+killall hugo 2>/dev/null || true
 
 cd "${BASE_DIRECTORY}" \
     && rm -rf public \
